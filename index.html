@@ -1811,17 +1811,20 @@ function renderResult(query){
       </div>`).join("");
 }
 
-document.getElementById("go").addEventListener("click", () => {
-  const q = document.getElementById("q").value.trim().toLowerCase();
+// Обработчик кнопки "Найти"
+document.getElementById("go").addEventListener("click", function(e) {
+  const query = document.getElementById("q").value.trim().toLowerCase();
   
   // Проверка на админа
-  if (q === "админ" || q === "администратор") {
+  if (query === "админ" || query === "администратор") {
+    e.preventDefault();
+    e.stopPropagation();
     document.getElementById("adminPanel").style.display = "block";
-    document.getElementById("result").innerHTML = "";
-    return; // Останавливаем дальнейший поиск
+    document.getElementById("result").innerHTML = ""; 
+    return false;
   }
   
-  // Обычный поиск
+  // Обычный поиск (если это не админ)
   renderResult(document.getElementById("q").value);
 });
 document.getElementById("q").addEventListener("keydown", e => {
